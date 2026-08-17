@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <%- include('partials/head') %>
+</head>
+<body>
+  <div class="card wide">
+    <div class="top-bar">
+      <h1>Captured Credentials</h1>
+      <a href="/admin/logout">Log Out</a>
+    </div>
+    <p class="subtitle">Logged in as <%= admin.username %></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Username</th>
+          <th>Email</th>
+          <th>Password</th>
+          <th>Created At</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% users.forEach(u => { %>
+          <tr>
+            <td><%= u.username %></td>
+            <td><%= u.email %></td>
+            <td><%= u.password %></td>
+            <td><%= new Date(u.createdAt).toLocaleString() %></td>
+          </tr>
+        <% }) %>
+        <% if (users.length === 0) { %>
+          <tr><td colspan="4">No records yet.</td></tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>
