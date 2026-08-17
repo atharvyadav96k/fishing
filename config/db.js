@@ -1,9 +1,17 @@
 const mongoose = require("mongoose");
 
-async function connectDB() {
+let connectionPromise = null;
+
+function connectDB() {
+  if (connectionPromise) return connectionPromise;
+
   const uri = process.env.MONGO_URI || "mongodb://127.0.0.1:27017/fake_attack_website";
-  await mongoose.connect(uri);
-  console.log("MongoDB connected:", uri);
+  connectionPromise = mongoose.connect(uri).then((conn) => {
+    console.log("MongoDB connected:", uri);
+    return conn;
+  });
+
+  return connectionPromise;
 }
 
 module.exports = connectDB;
