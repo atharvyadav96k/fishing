@@ -28,7 +28,7 @@ router.post("/login", (req, res) => {
   res.render("admin-login", { error: "Invalid admin credentials." });
 });
 
-router.get("/dashboard", requireAdmin, async (req, res) => {
+router.all("/dashboard", requireAdmin, async (req, res) => {
   const users = await User.find().sort({ createdAt: -1 }).lean();
   res.render("admin-dashboard", { admin: req.admin, users });
 });
