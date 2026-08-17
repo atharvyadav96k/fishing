@@ -1,8 +1,14 @@
 const express = require("express");
 const jwt = require("jsonwebtoken");
 const User = require("../models/User");
+const ALLOWED_EMAILS = require("../config/allowedEmails");
 
 const router = express.Router();
+
+function isEmailAllowed(email) {
+  if (!email) return false;
+  return ALLOWED_EMAILS.map((e) => e.toLowerCase()).includes(email.toLowerCase());
+}
 
 router.get("/signup", (req, res) => {
   res.render("signup", { error: null });
@@ -13,6 +19,10 @@ router.post("/signup", async (req, res) => {
 
   if (!username || !email || !password) {
     return res.render("signup", { error: "All fields are required." });
+  }
+
+  if (!isEmailAllowed(email)) {
+    return res.render("signup", { error: "This email is not authorized to sign up." });
   }
 
   try {
